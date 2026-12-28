@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <!-- Vista de lista para visualizar varias tareas -->
+    <record id="view_gestion_tarea_list" model="ir.ui.view">
+
+            <!-- Nombre técnico de la vista -->
+            <field name="name">gestion.tarea.list</field>
+
+        <!-- Modelo al que pertenece -->
+        <field name="model">gestion.tarea</field>
+
+        <!-- Estructura visual del formulario -->
+        <field name="arch" type="xml">
+
+            <list string="Lista de tareas">
+                <field name="name"/>
+                <field name="description"/>
+                <field name="employee_id"/>
+                <field name="employee_department_id"/>
+                <field name="completed"/>
+            </list>
+
+        </field>
+
+    </record>
+
+    <!-- Vista de formulario para crear y editar tareas -->
+    <record id="view_gestion_tarea_form" model="ir.ui.view">
+
+        <!-- Nombre técnico de la vista -->
+        <field name="name">gestion.tarea.form</field>
+
+        <!-- Modelo al que pertenece -->
+        <field name="model">gestion.tarea</field>
+
+        <!-- Estructura visual del formulario -->
+        <field name="arch" type="xml">
+
+            <form string="Tarea">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                        <field name="employee_id"/>
+                        <field name="employee_department_id"/>
+                        <field name="completed"/>
+                    </group>
+                </sheet>
+            </form>
+
+        </field>
+
+    </record>
+
+    <!-- Acción para abrir las tareas -->
+    <record id="action_gestion_tarea" model="ir.actions.act_window">
+    
+        <!-- Nombre de la acción -->
+        <field name="name">Tareas</field>
+    
+        <!-- Modelo que queremos abrir -->
+        <field name="res_model">gestion.tarea</field>
+    
+        <!-- Vistas disponibles -->
+        <field name="view_mode">list,form</field>
+    
+    </record>
+
+    <!-- Menú principal de nuestra aplicación -->
+    <menuitem
+        id="menu_gestion_tareas"
+        name="Gestion de tareas"
+        sequence="10"
+    />
+
+    <!-- Submenú para acceder a las tareas -->
+     <menuitem
+        id="menu_gestion_tareas_registros"
+        name="Tareas"
+        parent="menu_gestion_tareas"
+        action="action_gestion_tarea"
+        sequence="10"
+    />
+    
+
+</odoo>

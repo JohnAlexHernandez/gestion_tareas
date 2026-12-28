@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Elemento raíz de los archivos XML de Odoo -->
+<odoo>
+
+    <!-- Crea un registro de tipo vista (ir.ui.view) -->
+    <record id="view_employee_form_inherit_tasks" model="ir.ui.view">
+
+        <!-- Nombre técnico de nuestra vista -->
+        <field name="name">hr.employee.form.inherit.tasks</field>
+
+        <!-- Modelo sobre el que trabajaremos -->
+        <field name="model">hr.employee</field>
+
+        <!-- Identifica el formulario estándar de empleados que heredaremos -->
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+
+        <!-- Contiene las modificaciones que aplicaremos a la vista original -->
+        <field name="arch" type="xml">
+
+            <!-- Busca el contenedor de pestañas e inserta contenido dentro -->
+            <xpath expr="//notebook" position="inside">
+
+                <!-- Crea una nueva pestaña llamada Tareas asignadas -->
+                <page string="Tareas asignadas">
+
+                    <group>
+                        <!-- Muestra la cantidad de tareas asignadas al empleado. -->
+                        <field name="task_count" readonly="1"/>
+
+                        <!-- Muestra la cantidad de tareas completadas por el empleado. -->
+                        <field name="completed_task_count" readonly="1"/>
+                    </group>
+
+                    <!-- Muestra las tareas relacionadas con el empleado -->
+                    <field name="task_ids">
+
+                        <!-- Define la presentación de las tareas en forma de lista -->
+                        <list string="Lista de tareas">
+
+                            <!-- Muestra el nombre de la tarea -->
+                            <field name="name"/>
+
+                            <!-- Muestra la descripción de la tarea -->
+                            <field name="description"/>
+
+                            <!-- Muestra el estado de la tarea -->
+                            <field name="completed"/>
+
+                        </list>
+
+                        <!-- Define una vista de tipo formulario.
+                            string establece el título visible del formulario. -->
+                        <form string="Nueva tarea">
+
+                            <!-- Contenedor principal del contenido del formulario.
+                                Organiza los campos dentro de una estructura visual. -->
+                            <sheet>
+
+                                <!-- Agrupa los campos relacionados.
+                                    Odoo utiliza este elemento para organizar su distribución. -->
+                                <group>
+                                    <!-- Muestra el nombre de la tarea -->
+                                    <field name="name"/>
+
+                                    <!-- Muestra la descripción de la tarea -->
+                                    <field name="description"/>
+
+                                    <!-- Muestra el estado   de la tarea -->
+                                    <field name="completed"/>
+                                </group>
+                            </sheet>
+                        </form>
+
+                    </field>
+
+                </page>
+
+            </xpath>
+
+        </field>
+
+    </record>
+
+</odoo>
