@@ -23,6 +23,17 @@ class Tarea(models.Model):
     # Por defecto, una tarea nueva estará pendiente (False).
     completed = fields.Boolean(string='Completada', default=False)
 
+    # Campo de selección para indicar la prioridad de la tarea
+    priority = fields.Selection(
+        [
+            ('low', 'Baja'),
+            ('medium', 'Media'),
+            ('high', 'Alta')
+        ],
+        string = 'Prioridad',
+        default = 'medium'
+    )
+
     # Empleado responsable de la tarea.
     # Establece una relación Many2one con el modelo estándar hr.employee.
     # Cada tarea puede estar asignada a un único empleado.

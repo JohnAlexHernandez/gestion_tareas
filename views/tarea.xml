@@ -20,6 +20,7 @@
                 <field name="employee_id"/>
                 <field name="employee_department_id"/>
                 <field name="completed"/>
+                <field name="priority"/>
             </list>
 
         </field>
@@ -46,6 +47,7 @@
                         <field name="employee_id"/>
                         <field name="employee_department_id"/>
                         <field name="completed"/>
+                        <field name="priority"/>
                     </group>
                 </sheet>
             </form>
