@@ -36,7 +36,8 @@ class Tarea(models.Model):
 
     # Campo fecha que indica la fecha límite en que debe completarse la tarea
     date_deadline = fields.Date(
-        string = 'Fecha límite'
+        string = 'Fecha límite',
+        default = fields.Date.today
     )
 
     # Empleado responsable de la tarea.
