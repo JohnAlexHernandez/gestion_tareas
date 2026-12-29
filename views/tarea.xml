@@ -21,6 +21,7 @@
                 <field name="employee_department_id"/>
                 <field name="completed"/>
                 <field name="priority"/>
+                <field name="date_deadline"/>
             </list>
 
         </field>
@@ -48,6 +49,7 @@
                         <field name="employee_department_id"/>
                         <field name="completed"/>
                         <field name="priority"/>
+                        <field name="date_deadline"/>
                     </group>
                 </sheet>
             </form>
