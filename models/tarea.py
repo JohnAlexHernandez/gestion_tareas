@@ -34,6 +34,11 @@ class Tarea(models.Model):
         default = 'medium'
     )
 
+    # Campo fecha que indica la fecha límite en que debe completarse la tarea
+    date_deadline = fields.Date(
+        string = 'Fecha límite'
+    )
+
     # Empleado responsable de la tarea.
     # Establece una relación Many2one con el modelo estándar hr.employee.
     # Cada tarea puede estar asignada a un único empleado.
