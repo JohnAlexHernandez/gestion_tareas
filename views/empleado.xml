@@ -30,6 +30,9 @@
 
                         <!-- Muestra la cantidad de tareas completadas por el empleado. -->
                         <field name="completed_task_count" readonly="1"/>
+
+                        <!-- Muestra la cantidad de tareas pendientes por el empleado. -->
+                        <field name="pending_task_count" readonly="1"/>
                     </group>
 
                     <!-- Muestra las tareas relacionadas con el empleado -->
