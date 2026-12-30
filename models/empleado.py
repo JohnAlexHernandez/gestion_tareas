@@ -40,6 +40,12 @@ class Empleado(models.Model):
         compute = '_compute_completed_task_count'
     )
 
+    # Calcula la cantidad de tareas pendientes por el empleado
+    pending_task_count = fields.Integer(
+        string = 'Cantidad de tareas pendientes',
+        compute = '_compute_pending_task_count'
+    )
+
     # Calcula el número de tareas asignadas a cada empleado.
     @api.depends('task_ids')
     def _compute_task_count(self):
@@ -53,4 +59,13 @@ class Empleado(models.Model):
             empleado.completed_task_count = sum(
                 tarea.completed for tarea in empleado.task_ids
             )
+
+    # Calcula el número de tareas pendientes por cada empleado.
+    @api.depends('task_ids.completed')
+    def _compute_pending_task_count(self):
+        for empleado in self:
+            empleado.pending_task_count = sum(
+                not tarea.completed for tarea in empleado.task_ids
+            )
+
 
